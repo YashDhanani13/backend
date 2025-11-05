@@ -1,34 +1,23 @@
-import { useState, useEffect } from "react";
-import axios from "axios";
-import "./App.css";
+import express from "express";
+import cors from "cors";
 
-function App() {
-  const [jokes, setJokes] = useState([]);
+const app = express();
+app.use(cors());
 
-  useEffect(() => {
-    axios
-      .get("http://localhost:3000/api/jokes")
-      .then((response) => {
-        setJokes(response.data);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  }, []);
+const port = process.env.PORT || 3000;
 
-  return (
-    <div>
-      <h1>Hello</h1>
-      <p>Jokes: {jokes.length}</p>
+// API route to send jokes
+app.get("/api/jokes", (req, res) => {
+  const jokes = [
+    { id: 1, title: "A joke", content: "This is a joke" },
+    { id: 2, title: "Another joke", content: "This is another joke" },
+    { id: 3, title: "A third joke", content: "This is a third joke" },
+    { id: 4, title: "A fourth joke", content: "This is a fourth joke" },
+    { id: 5, title: "A fifth joke", content: "This is a fifth joke" },
+  ];
+  res.send(jokes);
+});
 
-      {jokes.map((joke) => (
-        <div key={joke.id}>
-          <h3>{joke.title}</h3>
-          <p>{joke.content}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export default App;
+app.listen(port, () => {
+  console.log(`✅ Server running at http://localhost:${port}`);
+});
